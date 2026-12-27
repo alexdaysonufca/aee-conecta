@@ -47,6 +47,73 @@ pedagógica, tecnológica, arquitetônica e atitudinal.
 
 Cada profissional vê e altera apenas os próprios registros.
 
+## Como funciona
+
+### Fluxo do aplicativo
+
+```mermaid
+flowchart TD
+  A(["Abrir o app"]) --> B{"Sessão ativa?"}
+  B -- "Não" --> T1["Tela 1: Entrar ou criar conta"]
+  T1 -- "E-mail e senha" --> AUTH[("Supabase Auth")]
+  AUTH -- "Sessão criada" --> T2
+  B -- "Sim" --> T2["Tela 2: Meus atendimentos"]
+  T2 -- "Busca e filtro" --> T2
+  T2 -- "Novo atendimento" --> T3["Tela 3: Cadastro"]
+  T2 -- "Editar" --> T3E["Tela 3: Edição"]
+  T2 -- "Excluir e confirmar" --> DB[("Banco Supabase com RLS")]
+  T3 -- "Salvar (insert)" --> DB
+  T3E -- "Salvar (update)" --> DB
+  DB -- "Lista atualizada (select)" --> T2
+  T2 -- "Sair e confirmar" --> T1
+```
+
+Descrição do fluxo: ao abrir o app, quem já tem sessão vai direto para a
+lista de atendimentos (Tela 2); quem não tem entra ou cria a conta na
+Tela 1, validada pelo Supabase Auth. Na Tela 2, a pessoa busca e filtra os
+atendimentos, exclui um registro depois de confirmar ou abre a Tela 3 para
+cadastrar um novo ou editar um existente. Cadastros, edições e exclusões
+são gravados no banco do Supabase, onde as regras de acesso (RLS) garantem
+que cada profissional só veja os próprios registros, e a lista volta
+atualizada. "Sair" encerra a sessão e volta para a Tela 1.
+
+### O AEE Conecta no dia a dia do AEE
+
+```mermaid
+flowchart TD
+  A["Atendimento na sala de recursos<br/>ou observação na sala comum"]
+  A --> B["Profissional identifica uma barreira"]
+  B --> C["Registra no app: estudante, barreira<br/>e recurso necessário (Pendente)"]
+  C --> D["Providencia o recurso: articula com<br/>professores, gestão e família"]
+  D --> E["Atualiza o status para Em andamento"]
+  E --> F{"Recurso em uso<br/>pelo estudante?"}
+  F -- "Não" --> D
+  F -- "Sim" --> G["Marca como Concluído"]
+  G --> H["Revisa as pendências com busca<br/>e filtro por status"]
+  H --> A
+```
+
+Descrição do ciclo: durante um atendimento na sala de recursos ou na
+observação em sala comum, a profissional identifica uma barreira e a
+registra no app com o recurso necessário, como "Pendente". Enquanto
+providencia o recurso, junto a professores, gestão e família, muda o status
+para "Em andamento". Quando o recurso passa a ser usado pelo estudante,
+marca o atendimento como "Concluído". Periodicamente, revisa as
+pendências com a busca e o filtro, e o ciclo recomeça.
+
+Exemplos de uso no dia a dia:
+
+- **Logo após o atendimento:** a professora registra que o estudante surdo
+  precisa de intérprete de Libras nas aulas de Ciências, em menos de um
+  minuto, sem depender de caderno ou planilha.
+- **Planejamento da semana:** o filtro "Pendente" mostra o que ainda falta
+  providenciar, e a busca encontra rapidamente um estudante ou recurso.
+- **Reuniões com a gestão e os professores:** a lista com status mostra o
+  andamento de cada demanda e ajuda a priorizar pedidos, como materiais em
+  fonte ampliada ou adequações de espaço.
+- **Plano de AEE:** o histórico de barreiras e recursos ajuda a elaborar e
+  revisar o plano de atendimento de cada estudante.
+
 ## Tecnologias
 
 - [React Native][react-native] com [Expo][expo] (SDK 58)
