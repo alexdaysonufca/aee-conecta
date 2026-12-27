@@ -1,0 +1,54 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (o modelo .env.example é versionado)
+.env
+.env.*
+!.env.example
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Pastas nativas geradas
+/android
+/ios
+.kotlin/
+
+# Credenciais e certificados
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+credentials.json
+
+# Metro
+.metro-health-check*
+
+# Logs e relatórios
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Ambiente Python local (não faz parte do app)
+.venv/
+__pycache__/
+
+# Editores
+.idea/
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+*.orig.*
