@@ -11,12 +11,25 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let ativo = true;
 
-    supabase.auth.getSession().then(({ data }) => {
-      if (ativo) {
-        setSessao(data.session);
-        setCarregando(false);
-      }
-    });
+    // Se a sessão salva não puder ser lida, o app segue para a Tela 1 em
+    // vez de ficar preso no carregamento.
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (ativo) {
+          setSessao(data.session);
+        }
+      })
+      .catch(() => {
+        if (ativo) {
+          setSessao(null);
+        }
+      })
+      .finally(() => {
+        if (ativo) {
+          setCarregando(false);
+        }
+      });
 
     // Evento: login, logout e renovação de token atualizam a sessão.
     const {
