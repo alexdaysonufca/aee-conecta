@@ -28,10 +28,19 @@ const pares = [
   ['statusPendente', 'surface', TEXTO, 'Status Pendente'],
   ['statusAndamento', 'surface', TEXTO, 'Status Em andamento'],
   ['statusConcluido', 'surface', TEXTO, 'Status Concluído'],
+  ['inverseOnSurface', 'inverseSurface', TEXTO, 'Texto da mensagem'],
+  ['inversePrimary', 'inverseSurface', TEXTO, 'Ação da mensagem'],
+  ['onSurface', 'elevation.level3', TEXTO, 'Texto da busca'],
+  ['onSurfaceVariant', 'elevation.level3', TEXTO, 'Dica da busca'],
   ['outline', 'surface', NAO_TEXTO, 'Borda de campo'],
   ['outline', 'background', NAO_TEXTO, 'Borda de card'],
   ['primary', 'background', NAO_TEXTO, 'Foco e ícones'],
 ];
+
+// Aceita caminhos como 'elevation.level3'.
+function cor(cores, caminho) {
+  return caminho.split('.').reduce((objeto, chave) => objeto[chave], cores);
+}
 
 function luminancia(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -51,7 +60,7 @@ let falhas = 0;
 for (const [tema, cores] of Object.entries(tokens)) {
   console.log(`\nTema ${tema}`);
   for (const [frente, fundo, minimo, uso] of pares) {
-    const razao = contraste(cores[frente], cores[fundo]);
+    const razao = contraste(cor(cores, frente), cor(cores, fundo));
     const ok = razao >= minimo;
     if (!ok) falhas += 1;
     console.log(
