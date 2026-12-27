@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "AEE Conecta",
+    "slug": "aee-conecta",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alexdaysonufca.aeeconecta"
+    },
+    "android": {
+      "package": "com.alexdaysonufca.aeeconecta",
+      "adaptiveIcon": {
+        "backgroundColor": "#D8E2FF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["expo-font", "expo-asset"],
+    "extra": {
+      "eas": {
+        "projectId": "5500fc4e-bb2c-4c9b-b058-f0c4d895888c"
+      }
+    },
+    "owner": "alexdayson"
+  }
+}
