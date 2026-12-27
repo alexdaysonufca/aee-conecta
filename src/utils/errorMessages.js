@@ -25,6 +25,7 @@ const MENSAGENS_POR_CODIGO = {
   signup_disabled: 'O cadastro de novas contas está desativado no momento.',
   NADA_EXCLUIDO: 'Não foi possível excluir. Atualize a lista e tente de novo.',
   PGRST301: 'Sua sessão expirou. Entre de novo para continuar.',
+  PGRST116: 'Este atendimento não foi encontrado. Ele pode ter sido excluído.',
 };
 
 const PADRAO_FALHA_DE_REDE =

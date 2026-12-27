@@ -38,3 +38,49 @@ export async function excluirAtendimento(id) {
     throw erro;
   }
 }
+
+const CAMPOS_FORMULARIO = `
+  id, nome_estudante, turma_ou_curso, tipo_barreira_id,
+  recurso_acessibilidade, observacoes, status
+`;
+
+// Lê um atendimento para edição. Sem linha (excluído ou de outra pessoa),
+// o Supabase devolve o erro PGRST116.
+export async function buscarAtendimento(id) {
+  const { data, error } = await supabase
+    .from('atendimentos_aee')
+    .select(CAMPOS_FORMULARIO)
+    .eq('id', id)
+    .single();
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+// INSERT: o banco preenche user_id (auth.uid()), datas e o id.
+export async function criarAtendimento(dados) {
+  const { data, error } = await supabase
+    .from('atendimentos_aee')
+    .insert(dados)
+    .select('id')
+    .single();
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+// UPDATE: o trigger do banco atualiza updated_at.
+export async function atualizarAtendimento(id, dados) {
+  const { data, error } = await supabase
+    .from('atendimentos_aee')
+    .update(dados)
+    .eq('id', id)
+    .select('id')
+    .single();
+  if (error) {
+    throw error;
+  }
+  return data;
+}
