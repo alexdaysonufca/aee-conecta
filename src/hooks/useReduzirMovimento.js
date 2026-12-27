@@ -8,11 +8,15 @@ export function useReduzirMovimento() {
 
   useEffect(() => {
     let ativo = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((valor) => {
-      if (ativo) {
-        setReduzir(valor);
-      }
-    });
+    AccessibilityInfo.isReduceMotionEnabled()
+      .then((valor) => {
+        if (ativo) {
+          setReduzir(valor);
+        }
+      })
+      .catch(() => {
+        // Sem a informação, mantém as animações (padrão do sistema).
+      });
     const inscricao = AccessibilityInfo.addEventListener(
       'reduceMotionChanged',
       setReduzir,
