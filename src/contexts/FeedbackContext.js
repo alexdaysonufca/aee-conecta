@@ -40,7 +40,12 @@ export function FeedbackProvider({ children }) {
           onDismiss={fechar}
           duration={5000}
           accessibilityLiveRegion="polite"
-          action={{ label: 'Fechar', onPress: fechar }}
+          action={{
+            label: 'Fechar',
+            onPress: fechar,
+            accessibilityLabel: 'Fechar mensagem',
+            contentStyle: estilos.acao,
+          }}
         >
           {mensagem?.texto}
         </Snackbar>
@@ -59,4 +64,6 @@ export function useFeedback() {
 
 const estilos = StyleSheet.create({
   container: { flex: 1 },
+  // Área de toque de 48 dp para a ação da mensagem.
+  acao: { minHeight: 48 },
 });
