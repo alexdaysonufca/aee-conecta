@@ -201,6 +201,7 @@ export default function LoginScreen() {
                   mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'
                 }
                 forceTextInputFocus={false}
+                style={estilos.botaoSenha}
                 onPress={() => setMostrarSenha((atual) => !atual)}
               />
             }
@@ -251,4 +252,6 @@ const estilos = StyleSheet.create({
   tela: { flex: 1 },
   conteudo: { padding: 16, gap: 12 },
   botao: { minHeight: 48 },
+  // Área de toque de 48 dp (o padrão do Paper é 40 dp).
+  botaoSenha: { width: 48, height: 48 },
 });
