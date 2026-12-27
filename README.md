@@ -309,6 +309,12 @@ Os resultados dos testes feitos em celular estão em
 
 ## Privacidade (LGPD)
 
+> **Aviso sobre os dados:** todos os nomes de estudantes, turmas, contas
+> de e-mail e demais dados exibidos neste repositório, nas imagens, nos
+> testes e nas demonstrações do AEE Conecta são fictícios, criados
+> exclusivamente para fins acadêmicos e de teste. Qualquer semelhança com
+> pessoas, instituições ou situações reais é mera coincidência.
+
 Os registros envolvem dados pessoais de crianças e adolescentes e podem
 revelar informação de saúde. Use apenas dados fictícios em testes e
 demonstrações, e não registre diagnósticos ou laudos no campo de
