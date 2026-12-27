@@ -37,6 +37,15 @@ describe('Navegação condicional', () => {
     expect(screen.queryByText('Meus atendimentos')).not.toBeOnTheScreen();
   });
 
+  it('vai para a Tela 1 se a sessão salva não puder ser lida', async () => {
+    supabase.auth.getSession.mockRejectedValue(new Error('armazenamento'));
+    await render(<App />);
+
+    expect(
+      await screen.findByRole('header', { name: 'AEE Conecta' }),
+    ).toBeOnTheScreen();
+  });
+
   it('mostra a Tela 2 com sessão e abre a Tela 3 pelo botão', async () => {
     simularSessao({ user: { id: 'usuario-teste' } });
     await render(<App />);
