@@ -60,7 +60,7 @@ export default function ConfirmDialog({
     <Modal
       visible={visivel}
       transparent
-      animationType="fade"
+      animationType={tema.animation.scale === 0 ? 'none' : 'fade'}
       statusBarTranslucent
       onRequestClose={cancelar}
     >
