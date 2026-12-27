@@ -18,6 +18,10 @@ jest.mock('../src/services/atendimentosService', () => ({
   excluirAtendimento: jest.fn(),
 }));
 
+jest.mock('../src/services/tiposBarreiraService', () => ({
+  listarTiposBarreira: jest.fn(() => Promise.resolve([])),
+}));
+
 function simularSessao(sessao) {
   supabase.auth.getSession.mockResolvedValue({ data: { session: sessao } });
 }
@@ -44,7 +48,7 @@ describe('Navegação condicional', () => {
     );
 
     expect(
-      await screen.findByText('Formulário de atendimento.'),
+      await screen.findByRole('button', { name: 'Salvar atendimento' }),
     ).toBeOnTheScreen();
   });
 });
