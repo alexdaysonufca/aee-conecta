@@ -71,6 +71,7 @@ export default function HomeScreen({ navigation }) {
 
   // Se a lista já está na tela, uma falha ao atualizar vira mensagem, sem
   // esconder os dados.
+  const campoBusca = useRef(null);
   const temDados = useRef(false);
   useEffect(() => {
     temDados.current = Array.isArray(atendimentos);
@@ -229,7 +230,9 @@ export default function HomeScreen({ navigation }) {
           onChangeText={setBusca}
           placeholder="Nome ou recurso"
           accessibilityLabel="Buscar por estudante ou recurso"
-          searchAccessibilityLabel="Buscar"
+          searchAccessibilityLabel="Ir para o campo de busca"
+          onIconPress={() => campoBusca.current?.focus()}
+          ref={campoBusca}
           clearAccessibilityLabel="Limpar busca"
           autoCorrect={false}
           returnKeyType="search"
