@@ -425,7 +425,7 @@ comunicacional. Recurso: intérprete de Libras. Status: pendente".
 
 Fonte única: `src/theme/tokens.json`. Verificação automática:
 `node scripts/check-contrast.mjs` (fórmula de luminância relativa da WCAG
-2.2). Resultado atual: os 34 pares verificados (17 por tema) atendem ao
+2.2). Resultado atual: os 42 pares verificados (21 por tema) atendem ao
 nível AA.
 
 | Token | Claro | Escuro | Uso |
@@ -447,10 +447,18 @@ nível AA.
 | statusPendente | `#8A4B00` | `#FFB870` | Status Pendente |
 | statusAndamento | `#0B57D0` | `#A8C7FA` | Status Em andamento |
 | statusConcluido | `#146C2E` | `#6DD58C` | Status Concluído |
+| inverseSurface | `#303034` | `#E3E2E6` | Fundo da mensagem |
+| inverseOnSurface | `#F2F0F4` | `#303034` | Texto da mensagem |
+| inversePrimary | `#A8C7FA` | `#0B57D0` | Ação da mensagem |
+| elevation.level3 | `#E4EDFA` | `#2B2F38` | Fundo da busca |
+
+Os níveis de elevação (`elevation.level1` a `level5`) misturam a cor
+primária com a superfície (5% a 14%), como no Material Design 3, para não
+herdar o roxo padrão do React Native Paper.
 
 Menores razões de contraste encontradas:
 
-- texto: 6,39:1 no tema claro e 7,07:1 no tema escuro (mínimo 4,5:1);
+- texto: 6,39:1 no tema claro e 4,95:1 no tema escuro (mínimo 4,5:1);
 - bordas e ícones: 4,48:1 no tema claro e 5,35:1 no tema escuro (mínimo
   3:1).
 
