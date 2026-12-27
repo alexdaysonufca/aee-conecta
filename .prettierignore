@@ -1,0 +1,8 @@
+# Markdown segue o markdownlint (o Prettier alinharia tabelas além de 80
+# colunas)
+*.md
+
+package-lock.json
+supabase/
+assets/
+.venv/
