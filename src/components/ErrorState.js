@@ -3,7 +3,13 @@ import { Button, Icon, Text, useTheme } from 'react-native-paper';
 
 // Falha ao carregar: diz o que aconteceu e oferece "Tentar novamente"
 // (heurística 9 – recuperação de erros).
-export default function ErrorState({ mensagem, onTentarNovamente }) {
+export default function ErrorState({
+  titulo = 'Não foi possível carregar os atendimentos.',
+  mensagem,
+  onTentarNovamente,
+  rotuloAcao = 'Tentar novamente',
+  iconeAcao = 'refresh',
+}) {
   const tema = useTheme();
 
   return (
@@ -23,20 +29,20 @@ export default function ErrorState({ mensagem, onTentarNovamente }) {
         accessibilityRole="alert"
         style={estilos.centro}
       >
-        Não foi possível carregar os atendimentos.
+        {titulo}
       </Text>
       <Text variant="bodyLarge" style={estilos.centro}>
         {mensagem}
       </Text>
       <Button
         mode="contained"
-        icon="refresh"
-        accessibilityLabel="Tentar novamente"
+        icon={iconeAcao}
+        accessibilityLabel={rotuloAcao}
         onPress={onTentarNovamente}
         contentStyle={estilos.botao}
         style={estilos.acao}
       >
-        Tentar novamente
+        {rotuloAcao}
       </Button>
     </View>
   );
