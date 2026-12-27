@@ -493,13 +493,13 @@ celular (`allowFontScaling` ativo).
 | Componente | Onde | Regra principal |
 | --- | --- | --- |
 | `Appbar.Header` | Telas 2 e 3 | Título da tela como cabeçalho |
-| `TextInput` outlined | Telas 1 e 3 | Label sempre visível |
+| `FormField` (`TextInput`) | Telas 1 e 3 | Label visível; erro no rótulo |
 | `HelperText` | Telas 1 e 3 | Erro abaixo do campo, anunciado |
-| `SeletorModo` (abas) | Telas 1 e 3 | Rótulo quebra linha; estado lido |
+| `SeletorModo` | Telas 1 a 3 | Abas ou opções; quebra linha |
 | `Chip` | Telas 2 e 3 | Filtros e tipo de barreira |
 | `Searchbar` | Tela 2 | Busca por estudante ou recurso |
 | `Card` | Tela 2 | Um atendimento por card |
-| `Dialog` | Telas 2 e 3 | Excluir, sair e descartar |
+| `ConfirmDialog` | Telas 2 e 3 | Em `Modal`; botões quebram linha |
 | `FAB` | Tela 2 | Label visível "Novo atendimento" |
 | `Snackbar` | Global | Sucesso e erro, sem mover o foco |
 | `ActivityIndicator` | Telas 2 e 3 | Carregamento com rótulo |
