@@ -12,13 +12,14 @@
 ![Versão do Prettier usada no projeto][badge-prettier]
 ![Versão do markdownlint usada no projeto][badge-markdownlint]
 ![Licença PolyForm Noncommercial 1.0.0][badge-licenca]
+![Versão publicada do aplicativo][badge-versao]
 
 Aplicativo mobile para registrar e acompanhar as demandas de
 acessibilidade dos estudantes atendidos pelo Atendimento Educacional
 Especializado (AEE).
 
-> Projeto em desenvolvimento. O link de instalação do aplicativo (APK) será
-> publicado na versão 1.0.0.
+> Versão 1.0.0 disponível para Android: veja
+> [Instalar o aplicativo](#instalar-o-aplicativo).
 
 ![Tela de login do AEE Conecta, tema claro][img-login-claro]
 ![Lista de atendimentos com busca e filtros, tema claro][img-lista-claro]
@@ -187,8 +188,17 @@ diagrama, o dicionário de dados e as regras estão em
 
 ### Instalar o aplicativo
 
-Em construção: o link de instalação do APK para Android será publicado na
-versão 1.0.0.
+Versão 1.0.0 para Android 7.0 ou mais recente:
+
+1. No celular, baixe o [AEE Conecta 1.0.0 (APK)][apk] ou abra a
+   [página da versão 1.0.0][release] e toque no arquivo `.apk`.
+2. Abra o arquivo baixado. Como o app não vem da Play Store, o Android
+   pode pedir permissão para instalar apps desta fonte: permita e volte.
+3. Toque em "Instalar" e depois em "Abrir".
+4. Na Tela 1, escolha "Criar conta" (veja [Como usar](#como-usar)). O app
+   precisa de internet e pede apenas essa permissão.
+
+Em iPhone, rode o código pelo Expo Go (próxima seção).
 
 ### Rodar o código
 
@@ -343,6 +353,9 @@ use o botão "Cite this repository" na página do repositório.
 [img-lista-escuro]: docs/imagens/lista-escuro.png
 [img-formulario-escuro]: docs/imagens/formulario-escuro.png
 [badge-licenca]: https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Noncommercial%201.0.0-blue
+[badge-versao]: https://img.shields.io/github/v/release/alexdaysonufca/aee-conecta?label=vers%C3%A3o
+[apk]: https://github.com/alexdaysonufca/aee-conecta/releases/download/v1.0.0/aee-conecta-1.0.0.apk
+[release]: https://github.com/alexdaysonufca/aee-conecta/releases/tag/v1.0.0
 [react-native]: https://reactnative.dev/
 [expo]: https://expo.dev/
 [react-navigation]: https://reactnavigation.org/
