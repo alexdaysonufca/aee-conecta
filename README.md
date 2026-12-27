@@ -17,8 +17,12 @@ Aplicativo mobile para registrar e acompanhar as demandas de
 acessibilidade dos estudantes atendidos pelo Atendimento Educacional
 Especializado (AEE).
 
-> Projeto em desenvolvimento. As seções marcadas como "em construção" são
-> concluídas à medida que as telas ficam prontas.
+> Projeto em desenvolvimento. O link de instalação do aplicativo (APK) será
+> publicado na versão 1.0.0.
+
+![Tela de login do AEE Conecta, tema claro][img-login-claro]
+![Lista de atendimentos com busca e filtros, tema claro][img-lista-claro]
+![Formulário de edição de atendimento, tema claro][img-formulario-claro]
 
 ## Sobre o projeto
 
@@ -62,22 +66,36 @@ Nielsen. Entre as decisões aplicadas:
 - status sempre com ícone e texto, nunca só com cor;
 - textos que acompanham o tamanho de fonte escolhido no celular;
 - rótulos para leitor de tela (TalkBack e VoiceOver) em todos os controles;
+- áreas de toque de pelo menos 48 dp e layout testado com fonte em 200% e
+  em paisagem;
+- animações desligadas quando o celular pede para reduzir movimento;
 - confirmação antes de excluir e aviso antes de descartar alterações.
 
-O projeto de interface completo está em
-[docs/01-projeto-ux.md](docs/01-projeto-ux.md).
+A conferência critério por critério está em
+[docs/acessibilidade.md](docs/acessibilidade.md), e o projeto de interface
+completo, em [docs/01-projeto-ux.md](docs/01-projeto-ux.md).
+
+O app acompanha o tema do celular:
+
+![Tela de login do AEE Conecta, tema escuro][img-login-escuro]
+![Lista de atendimentos com busca e filtros, tema escuro][img-lista-escuro]
+![Formulário de edição de atendimento, tema escuro][img-formulario-escuro]
 
 ## Arquitetura
 
 ```text
 App.js                  provedores (tema, sessão, mensagens, navegação)
 src/
-  components/           componentes reutilizáveis
+  components/           componentes reutilizáveis e acessíveis
+  constants/            status dos atendimentos
   contexts/             sessão (useAuth) e mensagens (useFeedback)
+  hooks/                lista, tipos de barreira e reduzir movimento
   lib/supabase.js       cliente Supabase
   navigation/           navegação condicional (com ou sem sessão)
   screens/              Telas 1, 2 e 3
+  services/             consultas ao Supabase (Auth e banco)
   theme/                tokens de cor e temas claro/escuro
+  utils/                validações, mensagens de erro e acessibilidade
 supabase/
   config.jsonc          configuração do projeto e regras de Auth
   migrations/           migrações SQL versionadas
@@ -139,10 +157,37 @@ Pré-requisitos: [Node.js][nodejs] LTS, Git, uma conta no
    npx expo start
    ```
 
+### Solução de problemas
+
+- **"Cannot connect to Expo CLI" no celular:** o celular não alcança o
+  computador pela rede (comum quando o computador tem mais de uma placa de
+  rede, como as virtuais). Use o modo túnel: `npx expo start --tunnel`.
+  Outra opção é informar o endereço da rede real:
+  `REACT_NATIVE_PACKAGER_HOSTNAME=<ip-do-computador> npx expo start`.
+- **O Expo Go não abre o projeto:** atualize o Expo Go; cada versão abre
+  apenas uma versão do Expo SDK.
+- **"Configuração ausente" ao abrir o app:** o arquivo `.env` não existe
+  ou está incompleto (passo 3).
+- **Lista vazia depois de cadastrar em outro aparelho:** puxe a lista para
+  baixo para atualizar.
+
 ## Como usar
 
-Em construção: o passo a passo com imagens das telas será publicado com as
-telas finais.
+1. **Criar conta ou entrar (Tela 1):** escolha "Entrar" ou "Criar conta",
+   informe o e-mail e a senha (8 ou mais caracteres, com letras e
+   números) e toque no botão. A sessão continua ativa ao reabrir o app.
+2. **Ver os atendimentos (Tela 2):** a lista mostra os registros mais
+   recentes primeiro. Use a busca (nome do estudante ou recurso, sem
+   precisar de acentos) e o filtro por status. Puxe a lista para baixo
+   para atualizar.
+3. **Cadastrar (Tela 3):** toque em "Novo atendimento", preencha os
+   campos marcados com `*`, escolha o tipo de barreira e o status e toque
+   em "Salvar atendimento".
+4. **Editar:** no card, toque em "Editar". Se sair sem salvar, o app
+   pergunta se você quer descartar as alterações.
+5. **Excluir:** no card, toque em "Excluir" e confirme. A exclusão não
+   pode ser desfeita.
+6. **Sair:** toque em "Sair", no topo da Tela 2, e confirme.
 
 ## Como testar
 
@@ -169,9 +214,21 @@ O resultado mais recente está em [docs/testes/rls.md](docs/testes/rls.md).
 
 ### Testes manuais
 
-Em construção: o roteiro de testes manuais (fluxo completo, leitor de
-tela, fonte ampliada, modo escuro e falta de conexão) será publicado com as
-telas finais.
+Roteiro para conferir o app no celular, com dados fictícios:
+
+1. Fluxo completo: criar conta, entrar, cadastrar, buscar, filtrar,
+   editar, excluir e sair, conferindo os dados no Supabase.
+2. Erros: enviar formulários vazios, e-mail inválido, senha fraca, senha
+   errada e salvar sem conexão (modo avião).
+3. Leitor de tela: ligar o TalkBack (Android) ou o VoiceOver (iPhone) e
+   percorrer as três telas e os diálogos.
+4. Fonte ampliada: aumentar a fonte do sistema ao máximo e conferir se
+   nenhum texto é cortado.
+5. Tema e orientação: alternar entre tema claro e escuro e girar o
+   celular.
+
+Os resultados dos testes feitos em celular estão em
+[docs/testes/](docs/testes/).
 
 ## Privacidade (LGPD)
 
@@ -212,6 +269,12 @@ use o botão "Cite this repository" na página do repositório.
 [badge-eslint]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/dev/eslint?logo=eslint&label=ESLint
 [badge-prettier]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/dev/prettier?logo=prettier&label=Prettier
 [badge-markdownlint]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/dev/markdownlint-cli2?logo=markdown&label=markdownlint
+[img-login-claro]: docs/imagens/login-claro.png
+[img-lista-claro]: docs/imagens/lista-claro.png
+[img-formulario-claro]: docs/imagens/formulario-claro.png
+[img-login-escuro]: docs/imagens/login-escuro.png
+[img-lista-escuro]: docs/imagens/lista-escuro.png
+[img-formulario-escuro]: docs/imagens/formulario-escuro.png
 [badge-licenca]: https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Noncommercial%201.0.0-blue
 [react-native]: https://reactnative.dev/
 [expo]: https://expo.dev/
