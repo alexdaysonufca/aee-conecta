@@ -1,0 +1,46 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import App from '../App';
+import { supabase } from '../src/lib/supabase';
+
+jest.mock('../src/lib/supabase', () => ({
+  supabase: {
+    auth: {
+      getSession: jest.fn(),
+      onAuthStateChange: jest.fn(() => ({
+        data: { subscription: { unsubscribe: jest.fn() } },
+      })),
+    },
+  },
+}));
+
+function simularSessao(sessao) {
+  supabase.auth.getSession.mockResolvedValue({ data: { session: sessao } });
+}
+
+describe('Navegação condicional', () => {
+  it('mostra a Tela 1 quando não há sessão', async () => {
+    simularSessao(null);
+    await render(<App />);
+
+    expect(
+      await screen.findByRole('header', { name: 'AEE Conecta' }),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('Meus atendimentos')).not.toBeOnTheScreen();
+  });
+
+  it('mostra a Tela 2 com sessão e abre a Tela 3 pelo botão', async () => {
+    simularSessao({ user: { id: 'usuario-teste' } });
+    await render(<App />);
+
+    expect(await screen.findByText('Meus atendimentos')).toBeOnTheScreen();
+
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Novo atendimento' }),
+    );
+
+    expect(
+      await screen.findByText('Formulário de atendimento.'),
+    ).toBeOnTheScreen();
+  });
+});
