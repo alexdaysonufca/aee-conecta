@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: 'AEE Conecta'
+message: >-
+  Se você utilizar este software ou sua documentação, por favor cite-o
+  utilizando os metadados abaixo.
+type: software
+authors:
+  - family-names: 'Tomaz'
+    given-names: 'Antonio Alex Dayson'
+    email: 'alex.dayson@aluno.ufca.edu.br'
+    affiliation: 'Universidade Federal do Cariri (UFCA)'
+repository-code: 'https://github.com/alexdaysonufca/aee-conecta'
+url: 'https://github.com/alexdaysonufca/aee-conecta'
+abstract: >-
+  Aplicativo mobile para registro e acompanhamento de demandas do
+  Atendimento Educacional Especializado (AEE) e de recursos de
+  acessibilidade, desenvolvido em React Native com Supabase na disciplina
+  Programação para Mobile do curso de Análise e Desenvolvimento de Sistemas
+  da Universidade Federal do Cariri (UFCA).
+keywords:
+  - 'acessibilidade'
+  - 'atendimento educacional especializado'
+  - 'educação inclusiva'
+  - 'aplicativo mobile'
+  - 'react native'
+  - 'supabase'
+  - 'UFCA'
+license: PolyForm-Noncommercial-1.0.0
+license-url: 'https://polyformproject.org/licenses/noncommercial/1.0.0'
+version: '0.1.0'
