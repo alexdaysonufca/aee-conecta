@@ -14,6 +14,10 @@ jest.mock('../src/lib/supabase', () => ({
     },
   },
 }));
+jest.mock('../src/services/atendimentosService', () => ({
+  listarAtendimentos: jest.fn(() => Promise.resolve([])),
+  excluirAtendimento: jest.fn(),
+}));
 
 jest.mock('../src/services/authService', () => ({
   entrar: jest.fn(),

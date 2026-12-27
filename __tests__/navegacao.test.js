@@ -13,6 +13,10 @@ jest.mock('../src/lib/supabase', () => ({
     },
   },
 }));
+jest.mock('../src/services/atendimentosService', () => ({
+  listarAtendimentos: jest.fn(() => Promise.resolve([])),
+  excluirAtendimento: jest.fn(),
+}));
 
 function simularSessao(sessao) {
   supabase.auth.getSession.mockResolvedValue({ data: { session: sessao } });
