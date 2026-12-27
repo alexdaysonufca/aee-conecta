@@ -38,6 +38,7 @@ export default function SeletorModo({
             onPress={() => onChange(opcao.valor)}
             accessibilityRole={radio ? 'radio' : 'tab'}
             accessibilityLabel={opcao.rotuloAcessivel ?? opcao.rotulo}
+            accessibilityHint={opcao.dica}
             accessibilityState={
               radio ? { checked: selecionada } : { selected: selecionada }
             }
