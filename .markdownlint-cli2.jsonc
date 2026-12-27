@@ -1,0 +1,5 @@
+{
+  // Regras padrão do markdownlint; arquivos ignorados pelo Git não são
+  // verificados (node_modules, .expo, .venv e outros).
+  "gitignore": true,
+}
