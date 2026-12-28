@@ -167,7 +167,7 @@ src/
 supabase/
   config.jsonc          configuração do projeto e regras de Auth
   migrations/           migrações SQL versionadas
-scripts/                verificação de contraste e testes de RLS
+scripts/                contraste, testes de RLS e formatação
 docs/                   projeto de UX, modelo de dados e testes
 ```
 
