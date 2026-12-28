@@ -62,7 +62,7 @@ atendimento de Luíza Ferreira" e "Excluir atendimento de Luíza Ferreira".
   os rótulos padrão do componente ("search" e "clear") foram trocados por
   "Buscar" e "Limpar busca".
 
-## 3. Pontos para a auditoria da Etapa 7
+## 3. Pontos para verificar
 
 - Com fonte em 200%, a palavra "atendimentos" do título quebra no meio,
   porque sozinha é mais larga que o espaço disponível; o texto continua

@@ -52,7 +52,7 @@ campo, por exemplo: "E-mail, obrigatório. Erro: Preencha o e-mail.".
   quebram linha, anunciam "selecionada" e mostram um ícone de
   confirmação.
 
-## 3. Pontos para a auditoria da Etapa 7
+## 3. Pontos para verificar
 
 - Botão "Mostrar senha" com 40 dp (acima do mínimo de 24 dp da WCAG,
   abaixo dos 48 dp definidos no projeto).

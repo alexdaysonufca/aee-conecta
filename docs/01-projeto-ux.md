@@ -629,7 +629,7 @@ Padrões:
 
 ## 12. Decisões de projeto
 
-- **Segunda persona:** a coordenação pedagógica prevista no plano foi
+- **Segunda persona:** a coordenação pedagógica, pensada no início, foi
   trocada por um professor do AEE cego. Cada profissional vê só os
   próprios registros (regra de segurança do banco), então a coordenação
   não teria como acompanhar as demandas de outras pessoas. A troca mantém
