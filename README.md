@@ -341,17 +341,17 @@ depende de autorização do autor. Veja o arquivo [LICENSE](LICENSE).
 Os metadados de citação estão em [CITATION.cff](CITATION.cff). No GitHub,
 use o botão "Cite this repository" na página do repositório.
 
-[badge-react-native]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/react-native?logo=react&label=React%20Native
-[badge-expo]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/expo?logo=expo&label=Expo
+[badge-react-native]: https://img.shields.io/badge/React%20Native-0.88.2-blue?logo=react
+[badge-expo]: https://img.shields.io/badge/Expo-58.1.5-blue?logo=expo
 [badge-javascript]: https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black
-[badge-paper]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/react-native-paper?label=React%20Native%20Paper
-[badge-navigation]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/@react-navigation/native?label=React%20Navigation
-[badge-supabase]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/@supabase/supabase-js?logo=supabase&label=Supabase
+[badge-paper]: https://img.shields.io/badge/React%20Native%20Paper-5.15.5-blue
+[badge-navigation]: https://img.shields.io/badge/React%20Navigation-7.5.5-blue
+[badge-supabase]: https://img.shields.io/badge/Supabase-2.121.0-blue?logo=supabase
 [badge-postgresql]: https://img.shields.io/badge/PostgreSQL-banco%20de%20dados-4169E1?logo=postgresql&logoColor=white
-[badge-jest]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/dev/jest?logo=jest&label=Jest
-[badge-eslint]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/dev/eslint?logo=eslint&label=ESLint
-[badge-prettier]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/dev/prettier?logo=prettier&label=Prettier
-[badge-markdownlint]: https://img.shields.io/github/package-json/dependency-version/alexdaysonufca/aee-conecta/dev/markdownlint-cli2?logo=markdown&label=markdownlint
+[badge-jest]: https://img.shields.io/badge/Jest-30.5.2-blue?logo=jest
+[badge-eslint]: https://img.shields.io/badge/ESLint-9.39.5-blue?logo=eslint
+[badge-prettier]: https://img.shields.io/badge/Prettier-3.10.3-blue?logo=prettier
+[badge-markdownlint]: https://img.shields.io/badge/markdownlint-0.25.0-blue?logo=markdown
 [img-login-claro]: docs/imagens/login-claro.png
 [img-lista-claro]: docs/imagens/lista-claro.png
 [img-formulario-claro]: docs/imagens/formulario-claro.png
