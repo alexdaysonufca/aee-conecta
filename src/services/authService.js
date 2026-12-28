@@ -32,3 +32,23 @@ export async function sair() {
     throw error;
   }
 }
+
+// Sessão salva no aparelho. Lança o erro se ela não puder ser lida.
+export async function lerSessao() {
+  const { data, error } = await supabase.auth.getSession();
+  if (error) {
+    throw error;
+  }
+  return data.session;
+}
+
+// Evento do Supabase Auth: login, saída e renovação do token chamam
+// aoMudar com a sessão nova. Devolve a função que encerra a escuta.
+export function observarSessao(aoMudar) {
+  const {
+    data: { subscription },
+  } = supabase.auth.onAuthStateChange((_evento, sessao) => {
+    aoMudar(sessao);
+  });
+  return () => subscription.unsubscribe();
+}

@@ -20,6 +20,7 @@ jest.mock('../src/services/atendimentosService', () => ({
 }));
 
 jest.mock('../src/services/authService', () => ({
+  ...jest.requireActual('../src/services/authService'),
   entrar: jest.fn(),
   criarConta: jest.fn(),
   sair: jest.fn(),

@@ -22,7 +22,10 @@ jest.mock('../src/lib/supabase', () => ({
   },
 }));
 
-jest.mock('../src/services/authService', () => ({ sair: jest.fn() }));
+jest.mock('../src/services/authService', () => ({
+  ...jest.requireActual('../src/services/authService'),
+  sair: jest.fn(),
+}));
 
 jest.mock('../src/services/atendimentosService', () => ({
   listarAtendimentos: jest.fn(),

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-import { supabase } from '../lib/supabase';
+import { lerSessao, observarSessao } from '../services/authService';
 
 const AuthContext = createContext(null);
 
@@ -13,11 +13,10 @@ export function AuthProvider({ children }) {
 
     // Se a sessão salva não puder ser lida, o app segue para a Tela 1 em
     // vez de ficar preso no carregamento.
-    supabase.auth
-      .getSession()
-      .then(({ data }) => {
+    lerSessao()
+      .then((sessaoSalva) => {
         if (ativo) {
-          setSessao(data.session);
+          setSessao(sessaoSalva);
         }
       })
       .catch(() => {
@@ -32,16 +31,14 @@ export function AuthProvider({ children }) {
       });
 
     // Evento: login, logout e renovação de token atualizam a sessão.
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_evento, novaSessao) => {
+    const pararDeObservar = observarSessao((novaSessao) => {
       setSessao(novaSessao);
       setCarregando(false);
     });
 
     return () => {
       ativo = false;
-      subscription.unsubscribe();
+      pararDeObservar();
     };
   }, []);
 
